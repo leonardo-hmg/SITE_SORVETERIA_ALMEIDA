@@ -1,0 +1,447 @@
+{
+ "categorias": [
+  "Fotografias publicitárias",
+  "Produtos",
+  "Ingredientes",
+  "Assets individuais do sorvete",
+  "Elementos transparentes de apoio",
+  "Fundos",
+  "Identidade visual",
+  "Elementos decorativos"
+ ],
+ "notas": [
+  "As imagens de sorvete são conceituais. O site mostra a etiqueta \"Imagem conceitual\" nelas.",
+  "Os arquivos em `assets/` são os originais recebidos e nunca são alterados. Os de `site-atual/src/assets/` são os que o site usa.",
+  "Transparência foi medida nos pixels, e não pela extensão do arquivo.",
+  "Os recortes de `produtos/` e `ingredientes/` foram feitos a partir das suas imagens, sem gerar nada novo."
+ ],
+ "faltam": [
+  "`site-original.zip`: não chegou nesta conversa. A V1 foi recuperada da página publicada e está em `site-atual/original/`.",
+  "Originais em alta das 7 peças da montagem. As atuais vieram da V1 publicada, já comprimidas.",
+  "Fotos reais da loja, da equipe e dos produtos.",
+  "Foto para a categoria \"Próxima\" do cardápio e para a janela da História.",
+  "Confirmação da origem das 5 imagens em `assets/fotografias/referencias/`."
+ ],
+ "arquivos": {
+  "assets/fotografias/morango-calda.png": [
+   "Fotografias publicitárias",
+   "bola de morango com calda vermelha, morangos no ar",
+   "Destaques, \"De perto\"",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/chocolate-calda.png": [
+   "Fotografias publicitárias",
+   "bola de chocolate com calda e pedaços no ar",
+   "Destaques, \"De perto\"",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/baunilha-calda.png": [
+   "Fotografias publicitárias",
+   "bola de baunilha com calda, flores e favas",
+   "Destaques, \"De perto\"",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/milkshake.png": [
+   "Fotografias publicitárias",
+   "milkshake com chantilly, calda e cereja",
+   "origem do recorte em produtos/",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/taca.png": [
+   "Fotografias publicitárias",
+   "taça com três bolas, chantilly e frutas",
+   "origem do recorte em produtos/",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/casquinha-tripla.png": [
+   "Fotografias publicitárias",
+   "casquinha com três bolas e fita de calda",
+   "origem do recorte em produtos/",
+   "a casquinha termina na borda de baixo"
+  ],
+  "assets/fotografias/casquinha-dupla.png": [
+   "Fotografias publicitárias",
+   "casquinha de morango e chocolate com ingredientes",
+   "Manifesto e origem do recorte",
+   "a casquinha termina na borda de baixo"
+  ],
+  "assets/fotografias/ingredientes-no-ar.png": [
+   "Fundos",
+   "morangos, cerejas, chocolate, casquinha e granulado no ar",
+   "origem de parte dos ingredientes recortados",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/bola-morango-original.png": [
+   "Fotografias publicitárias",
+   "bola de morango",
+   "origem do recorte em produtos/",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/bola-chocolate-original.png": [
+   "Fotografias publicitárias",
+   "bola de chocolate com pedaços",
+   "origem do recorte em produtos/",
+   "conceitual, não é foto da loja"
+  ],
+  "assets/fotografias/referencias/ref-baunilha.jpg": [
+   "Fotografias publicitárias",
+   "bola de baunilha com favas em fundo amarelo",
+   "só referência",
+   "origem e licença desconhecidas: fora do site até você confirmar"
+  ],
+  "assets/fotografias/referencias/ref-casquinha.jpg": [
+   "Fotografias publicitárias",
+   "casquinha com chocolate e morango em fundo escuro e rosa",
+   "só referência",
+   "origem e licença desconhecidas: fora do site até você confirmar"
+  ],
+  "assets/fotografias/referencias/ref-chocolate.jpg": [
+   "Fotografias publicitárias",
+   "bola de chocolate em fundo escuro",
+   "só referência",
+   "origem e licença desconhecidas: fora do site até você confirmar"
+  ],
+  "assets/fotografias/referencias/ref-ingredientes.jpg": [
+   "Fotografias publicitárias",
+   "frutas, castanhas e chocolate em fundo branco",
+   "só referência",
+   "origem e licença desconhecidas: fora do site até você confirmar"
+  ],
+  "assets/fotografias/referencias/ref-morango.jpg": [
+   "Fotografias publicitárias",
+   "bola de morango com calda em fundo branco",
+   "só referência",
+   "origem e licença desconhecidas: fora do site até você confirmar"
+  ],
+  "assets/sorvete/casquinha.webp": [
+   "Assets individuais do sorvete",
+   "1. casquinha",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/casquinha.webp": [
+   "Assets individuais do sorvete",
+   "1. casquinha",
+   "Montagem e Abertura",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/bola-chocolate.webp": [
+   "Assets individuais do sorvete",
+   "2. bola de chocolate",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/bola-chocolate.webp": [
+   "Assets individuais do sorvete",
+   "2. bola de chocolate",
+   "Montagem e Abertura",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/bola-morango.webp": [
+   "Assets individuais do sorvete",
+   "3. bola de morango",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/bola-morango.webp": [
+   "Assets individuais do sorvete",
+   "3. bola de morango",
+   "Montagem e Abertura",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/calda.webp": [
+   "Assets individuais do sorvete",
+   "4. calda",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/calda.webp": [
+   "Assets individuais do sorvete",
+   "4. calda",
+   "Montagem",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/graos.webp": [
+   "Assets individuais do sorvete",
+   "5. granulados e castanhas, 27 desenhos em uma folha",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/graos.webp": [
+   "Assets individuais do sorvete",
+   "5. granulados e castanhas, 27 desenhos em uma folha",
+   "Montagem",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/cereja.webp": [
+   "Assets individuais do sorvete",
+   "6. cereja",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/cereja.webp": [
+   "Assets individuais do sorvete",
+   "6. cereja",
+   "Montagem",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/canudo.webp": [
+   "Assets individuais do sorvete",
+   "7. canudo de biscoito",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/canudo.webp": [
+   "Assets individuais do sorvete",
+   "7. canudo de biscoito",
+   "Montagem",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "assets/sorvete/completo.webp": [
+   "Assets individuais do sorvete",
+   "sorvete completo",
+   "cópia de trabalho",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/completo.webp": [
+   "Assets individuais do sorvete",
+   "sorvete completo",
+   "Montagem e Abertura",
+   "recuperada da V1 publicada: o original em alta não chegou"
+  ],
+  "montagem/fio-calda.webp": [
+   "Assets individuais do sorvete",
+   "fio de calda que desce",
+   "Montagem, etapa 4",
+   "recuperado da V1"
+  ],
+  "montagem/sombra-chocolate.webp": [
+   "Elementos transparentes de apoio",
+   "sombra de contato: chocolate",
+   "Montagem",
+   "recuperada da V1"
+  ],
+  "montagem/sombra-morango.webp": [
+   "Elementos transparentes de apoio",
+   "sombra de contato: morango",
+   "Montagem",
+   "recuperada da V1"
+  ],
+  "montagem/sombra-cereja.webp": [
+   "Elementos transparentes de apoio",
+   "sombra de contato: cereja",
+   "Montagem",
+   "recuperada da V1"
+  ],
+  "fotos/morango-calda.png": [
+   "Fotografias publicitárias",
+   "bola de morango com calda vermelha",
+   "Destaques, \"De perto\"",
+   "conceitual, não é foto da loja"
+  ],
+  "fotos/chocolate-calda.png": [
+   "Fotografias publicitárias",
+   "bola de chocolate com calda",
+   "Destaques e Manifesto",
+   "conceitual, não é foto da loja"
+  ],
+  "fotos/baunilha-calda.png": [
+   "Fotografias publicitárias",
+   "bola de baunilha com calda",
+   "Destaques e Manifesto",
+   "conceitual, não é foto da loja"
+  ],
+  "fotos/casquinha-dupla.png": [
+   "Fotografias publicitárias",
+   "casquinha de morango e chocolate",
+   "Manifesto, foto em tela cheia",
+   "conceitual, não é foto da loja"
+  ],
+  "produtos/milkshake.png": [
+   "Produtos",
+   "milkshake recortado",
+   "Destaques e Cardápio",
+   "nenhum problema"
+  ],
+  "produtos/taca.png": [
+   "Produtos",
+   "taça recortada",
+   "Destaques e Cardápio",
+   "nenhum problema"
+  ],
+  "produtos/casquinha-tripla.png": [
+   "Produtos",
+   "casquinha de três bolas recortada",
+   "Destaques, \"Três bolas\"",
+   "cortada embaixo: usar sempre encostada na borda"
+  ],
+  "produtos/casquinha-dupla.png": [
+   "Produtos",
+   "casquinha de duas bolas recortada",
+   "Cardápio, casquinhas",
+   "cortada embaixo: usar sempre encostada na borda"
+  ],
+  "produtos/bola-morango.png": [
+   "Produtos",
+   "bola de morango recortada",
+   "Destaques (bola que rola) e Cardápio",
+   "nenhum problema"
+  ],
+  "produtos/bola-chocolate.png": [
+   "Produtos",
+   "bola de chocolate recortada",
+   "Destaques (bola que rola) e Cardápio",
+   "nenhum problema"
+  ],
+  "ingredientes/banana-a.png": [
+   "Ingredientes",
+   "rodela de banana",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/banana-b.png": [
+   "Ingredientes",
+   "rodela de banana",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/cereja-a.png": [
+   "Ingredientes",
+   "cereja com cabinho",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/cereja-b.png": [
+   "Ingredientes",
+   "cereja com cabinho",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/chocolate-a.png": [
+   "Ingredientes",
+   "pedaço de chocolate",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/chocolate-b.png": [
+   "Ingredientes",
+   "pedaço de chocolate",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/morango-inteiro.png": [
+   "Ingredientes",
+   "morango",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/morango-metade.png": [
+   "Ingredientes",
+   "morango cortado",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/raspa.png": [
+   "Ingredientes",
+   "raspa de chocolate",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/respingo.png": [
+   "Ingredientes",
+   "respingo de calda",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/waffle.png": [
+   "Ingredientes",
+   "pedaço de casquinha",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "ingredientes/waffle-b.png": [
+   "Ingredientes",
+   "pedaço de casquinha",
+   "Abertura, Montagem ou Destaques",
+   "recorte pequeno: não passar de cerca de 400 px na tela"
+  ],
+  "logos/principal.svg": [
+   "Identidade visual",
+   "proposta A completa",
+   "arquivo de marca",
+   "não redesenhar"
+  ],
+  "logos/horizontal.svg": [
+   "Identidade visual",
+   "proposta A em uma linha",
+   "arquivo de marca",
+   "não redesenhar"
+  ],
+  "logos/compacta.svg": [
+   "Identidade visual",
+   "proposta A empilhada",
+   "arquivo de marca",
+   "não redesenhar"
+  ],
+  "logos/simbolo.svg": [
+   "Identidade visual",
+   "o A virado com a bola",
+   "arquivo de marca",
+   "não redesenhar"
+  ],
+  "logos/selo.svg": [
+   "Identidade visual",
+   "selo redondo",
+   "arquivo de marca",
+   "não redesenhar"
+  ],
+  "grafismos/cereja.svg": [
+   "Elementos decorativos",
+   "cereja",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/colher.svg": [
+   "Elementos decorativos",
+   "colher",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/confere.svg": [
+   "Elementos decorativos",
+   "confere",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/estrela.svg": [
+   "Elementos decorativos",
+   "estrela",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/gota.svg": [
+   "Elementos decorativos",
+   "gota",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/granulado.svg": [
+   "Elementos decorativos",
+   "granulado",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/picole.svg": [
+   "Elementos decorativos",
+   "picole",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ],
+  "grafismos/pote.svg": [
+   "Elementos decorativos",
+   "pote",
+   "fundo das categorias, detalhes e seções futuras",
+   "nenhum problema"
+  ]
+ }
+}

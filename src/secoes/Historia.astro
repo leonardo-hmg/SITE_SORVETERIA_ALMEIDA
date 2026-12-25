@@ -1,0 +1,42 @@
+---
+import Derrete from '../components/Derrete.astro';
+import Forma from '../components/Forma.astro';
+import Logo from '../components/Logo.astro';
+import Img from '../components/Img.astro';
+import { historia } from '../config/loja';
+interface Props { foto?: string }
+/** Quando a foto real chegar: registre em src/config/imagens.ts com origem "real" e passe o id em "foto". */
+const { foto } = Astro.props;
+---
+<section class="historia" id="historia" aria-labelledby="t-historia">
+  <Derrete cor="var(--calda)" gotas="4:6:.7 14:4:.35 25:8:1 38:5:.55 50:7:.8 63:4:.4 74:6:.9 87:5:.5 96:4:.75" />
+  <div class="hi-arco">
+    <div class="hi-janela">{foto ? <Img id={foto} sizes="(max-width: 48rem) 90vw, 40vw" larguras={[480, 800, 1200]} /> : <p class="recado">Foto real da loja entra aqui</p>}</div>
+    <Logo versao="selo" class="hi-selo" />
+    <Forma nome="cereja" class="hi-cereja" />
+  </div>
+  <div class="hi-texto">
+    <h2 id="t-historia" data-titulo="vira">{historia.titulo}</h2>
+    <p class="guia">{historia.texto}</p>
+    <ol>{historia.capitulos.map((c) => <li><h3>{c.pergunta}</h3><p>{c.espera} <span class="espera">a preencher</span></p></li>)}</ol>
+  </div>
+</section>
+<style is:global>
+  .historia { background: var(--creme); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 110px); align-items: center; padding: clamp(200px, 25vw, 380px) var(--margem) clamp(110px, 12vw, 200px); }
+  .hi-arco { position: relative; }
+  .hi-janela { display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 50vw 50vw var(--raio-bloco) var(--raio-bloco); background: var(--morango); box-shadow: inset 0 0 0 3px var(--calda); text-align: center; }
+  .hi-janela p { max-width: 8em; font-size: clamp(1.6rem, 2.5vw, 2.7rem); }
+  .hi-janela img { width: 100%; height: 100%; object-fit: cover; }
+  .hi-selo { position: absolute; width: 38%; right: -11%; bottom: -8%; }
+  .hi-cereja { position: absolute; width: 34%; left: -4%; top: -8%; color: var(--cereja); transform-origin: 58% 10%; }
+  .hi-texto { display: grid; gap: 26px; }
+  .hi-texto h2 { color: var(--mirtilo); font-size: min(6.6vw, 6.8rem); }
+  .hi-texto ol { display: grid; margin-top: 14px; border-top: 3px solid var(--calda); }
+  .hi-texto li { display: grid; gap: 6px; padding: 16px 0 18px; border-bottom: 3px solid var(--calda); transform-origin: 0 50%; }
+  .hi-texto li p { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .espera { display: inline-block; flex: none; padding: 3px 11px; border: 2px dashed; border-radius: var(--raio-fenda); font-size: var(--t-nota); font-weight: 600; }
+  @media (max-width: 47.99rem) {
+    .historia { grid-template-columns: minmax(0, 1fr); padding-top: 190px; }
+    .hi-arco { width: 82%; } .hi-texto h2 { font-size: 11.4vw; }
+  }
+</style>

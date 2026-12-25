@@ -1,0 +1,5 @@
+node_modules
+dist
+dist-link
+.astro
+abrir-o-site.html

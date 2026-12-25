@@ -1,0 +1,134 @@
+---
+import Img from '../components/Img.astro';
+import Botao from '../components/Botao.astro';
+import { encaixe, caixa } from '../config/encaixe';
+import { letras, letraA } from '../config/marca';
+
+const fundos = ['morango', 'mirtilo', 'creme', 'cereja', 'morango', 'mirtilo', 'creme'];
+// larg: largura da palavra em em, medida na Dela Gothic One. Todas ocupam a mesma medida na tela.
+const passos = [
+  { nome: 'Casquinha', larg: 5.9, texto: 'Tudo começa com um A virado.', lado: 'dir', tom: 'escuro' },
+  { nome: 'Chocolate', larg: 5.71, texto: 'A primeira bola encaixa no vão.', lado: 'dir', tom: 'escuro' },
+  { nome: 'Morango', larg: 4.95, texto: 'A segunda se equilibra. Quase.', lado: 'esq', tom: 'claro' },
+  { nome: 'Calda', larg: 3.25, texto: 'Devagar. Ela conhece o caminho.', lado: 'esq', tom: 'escuro' },
+  { nome: 'Granulado', larg: 5.69, texto: 'E castanha, que faz barulho.', lado: 'dir', tom: 'claro' },
+  { nome: 'Cereja', larg: 3.73, texto: 'Uma pausa. Agora sim.', lado: 'dir', tom: 'escuro' },
+  { nome: 'Canudo', larg: 4.27, texto: 'De biscoito, fincado atrás.', lado: 'esq', tom: 'claro' },
+];
+const im = (n: string) => `montagem/${n}.webp`;
+const lascas = [
+  { de: 'chocolate', id: 'ingredientes/chocolate-a.png', x: 24, l: 13 }, { de: 'chocolate', id: 'ingredientes/chocolate-b.png', x: 76, l: 15 }, { de: 'chocolate', id: 'ingredientes/raspa.png', x: 60, l: 14 }, { de: 'chocolate', id: 'ingredientes/chocolate-a.png', x: 42, l: 8 },
+  { de: 'morango', id: 'ingredientes/morango-metade.png', x: 22, l: 20 }, { de: 'morango', id: 'ingredientes/morango-inteiro.png', x: 80, l: 18 }, { de: 'morango', id: 'ingredientes/morango-metade.png', x: 64, l: 12 },
+];
+---
+<section class="montagem" id="montagem" aria-label="Montagem do sorvete em sete etapas">
+  <div class="mo-palco">
+    <div class="mo-ondas" aria-hidden="true">{fundos.map((f) => <div class="mo-onda" style={`background:var(--${f})`}></div>)}</div>
+    <div class="mo-nome" aria-hidden="true">
+      <svg viewBox="0 -84 1236 380">
+        {letras.map((l) => <g transform={`translate(${l.x} ${l.y})`}><path class="mo-letra" fill="currentColor" fill-rule="evenodd" d={l.d} /></g>)}
+        <g transform="translate(990 0)"><g class="mo-letra mo-setima"><path transform="translate(0 296) scale(1 -1)" fill="currentColor" fill-rule="evenodd" d={letraA} /><circle cx="123" cy="0" r="84" fill="currentColor" /></g></g>
+      </svg>
+    </div>
+    <div class="mo-lado">
+      <div class="mo-pilha" role="img" aria-label="Casquinha com bola de chocolate, bola de morango, calda, granulado, castanha, cereja e canudo de biscoito">
+        <Img id={im('completo')} alt="" class="mo-completo" sizes="(max-width: 48rem) 60vw, 30vw" larguras={[420, 640]} />
+        <div class="mo-massa">
+          {lascas.map((l) => <span class="mo-lasca" data-de={l.de} style={`left:${l.x}%;width:${l.l}%;top:${l.de === 'chocolate' ? 40 : 24}%`}><Img id={l.id} alt="" sizes="8vw" larguras={[160, 280]} /></span>)}
+          <Img id={im('casquinha')} alt="" class="camada casquinha" style={caixa(encaixe.casquinha)} sizes="(max-width: 48rem) 60vw, 36vw" larguras={[520, 890]} />
+          <Img id={im('sombra-chocolate')} alt="" class="camada sombra-chocolate" style={caixa(encaixe['sombra-chocolate'])} sizes="30vw" larguras={[420]} />
+          <Img id={im('bola-chocolate')} alt="" class="camada chocolate" style={caixa(encaixe.chocolate)} sizes="(max-width: 48rem) 80vw, 42vw" larguras={[520, 840]} />
+          <Img id={im('sombra-morango')} alt="" class="camada sombra-morango" style={caixa(encaixe['sombra-morango'])} sizes="30vw" larguras={[420]} />
+          <Img id={im('canudo')} alt="" class="camada canudo" style={caixa(encaixe.canudo)} sizes="20vw" larguras={[460]} />
+          <Img id={im('bola-morango')} alt="" class="camada morango" style={caixa(encaixe.morango)} sizes="(max-width: 48rem) 80vw, 42vw" larguras={[520, 840]} />
+          <canvas class="cobertura">
+            <Img id={im('calda')} alt="" data-fonte="calda" sizes="962px" larguras={[962]} />
+            <Img id={im('fio-calda')} alt="" data-fonte="fio" sizes="140px" larguras={[140]} />
+            <Img id={im('graos')} alt="" data-fonte="graos" sizes="1024px" larguras={[1024]} />
+          </canvas>
+          <Img id={im('sombra-cereja')} alt="" class="camada sombra-cereja" style={caixa(encaixe['sombra-cereja'])} sizes="14vw" larguras={[279]} />
+          <Img id={im('cereja')} alt="" class="camada cereja" style={caixa(encaixe.cereja)} sizes="14vw" larguras={[300]} />
+        </div>
+      </div>
+    </div>
+    <div class="mo-passa" aria-hidden="true">
+      <span style="left:12%;width:30vmin"><Img id="ingredientes/chocolate-b.png" alt="" sizes="30vmin" larguras={[315]} /></span>
+      <span style="left:84%;width:34vmin"><Img id="ingredientes/morango-inteiro.png" alt="" sizes="34vmin" larguras={[360]} /></span>
+      <span style="left:88%;width:26vmin"><Img id="ingredientes/cereja-b.png" alt="" sizes="26vmin" larguras={[300]} /></span>
+    </div>
+    <ol class="mo-passos">
+      {passos.map((p) => <li class:list={[p.lado, p.tom]} style={`--w:${p.larg}`}><h2 class="mo-palavra">{p.nome}</h2><p class="guia">{p.texto}</p></li>)}
+    </ol>
+    <div class="mo-final">
+      <h2>Pronto.</h2>
+      <p class="guia">Sete camadas, sete letras. A última é a que se come.</p>
+      <!-- a cena move a caixa; o botão fica livre para o próprio toque -->
+      <div class="mo-chama"><Botao href="#cardapio">Escolher no cardápio</Botao></div>
+    </div>
+    <span class="etiqueta">Imagem conceitual</span>
+  </div>
+</section>
+<style is:global>
+  .montagem { background: var(--creme); --u: min(calc(90vw / 1257), calc(86svh / 712)); }
+  .mo-palco { position: relative; overflow: clip; }
+  .mo-pilha { position: relative; aspect-ratio: 1520 / 3280; }
+  .mo-completo { width: 100%; height: 100%; }
+  .mo-massa { position: absolute; inset: 0; }
+  .camada, .cobertura { position: absolute; max-width: none; }
+  .cobertura { left: -15%; top: -45%; width: 130%; height: 90%; }
+  .mo-lasca { position: absolute; visibility: hidden; } .mo-lasca img { width: 100%; }
+  .mo-passos .mo-palavra { font-size: 2rem; color: var(--mirtilo); }
+  .mo-palco > .etiqueta { position: absolute; right: 14px; bottom: 14px; z-index: 6; }
+
+  /* versão parada */
+  html:not(.anima) .mo-palco { display: grid; gap: 40px; padding: 110px var(--margem) calc(15vw + 60px); }
+  @media (max-width: 47.99rem) { html:not(.anima) .mo-palco { padding-bottom: calc(57vw + 60px); } }
+  html:not(.anima) .mo-palco > .etiqueta { bottom: auto; top: 110px; }
+  html:not(.anima) :is(.mo-ondas, .mo-massa, .mo-passa, .mo-nome) { display: none; }
+  html:not(.anima) .mo-pilha { height: min(86svh, 780px); margin-inline: auto; }
+  html:not(.anima) .mo-passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; }
+  html:not(.anima) .mo-final { display: grid; gap: 16px; justify-items: start; }
+
+  /* cena */
+  .anima .montagem { --topo: 5svh; height: 1190svh; margin-top: -150svh; position: relative; z-index: 1; background: none; }
+  .anima .mo-nome, .anima .mo-palco > .etiqueta { visibility: hidden; }
+  .anima .mo-palco { position: sticky; top: 0; height: 100svh; }
+  .anima .mo-completo { display: none; }
+  .mo-ondas, .mo-onda { position: absolute; inset: 0; }
+  .anima .mo-onda { clip-path: circle(0 at 50% 50%); }
+  .anima .mo-lado { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .anima .mo-pilha { position: absolute; top: var(--topo); left: 50%; translate: -50%; height: calc((100svh - var(--topo) - 1rem) * 1.7); transform-origin: 50% 0; visibility: hidden; filter: drop-shadow(0 26px 26px rgb(59 18 16 / 0.2)); }
+  .mo-nome { position: absolute; z-index: 2; left: var(--margem); bottom: 0; width: calc(1236 * var(--u)); color: var(--mirtilo); transform-origin: 0 100%; }
+  .mo-nome svg { overflow: visible; width: 100%; }
+  .mo-letra { transform-box: fill-box; transform-origin: 50% 100%; }
+  .mo-passa { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .mo-passa span { position: absolute; top: 112%; translate: -50%; filter: blur(5px); } .mo-passa img { width: 100%; }
+  .anima .mo-passos li { position: absolute; z-index: 1; top: 47%; width: 53vw; visibility: hidden; translate: 0 -50%; }
+  .anima .mo-passos .dir { left: var(--margem); }
+  .anima .mo-passos .esq { right: var(--margem); display: grid; justify-items: end; text-align: right; }
+  .anima .mo-passos .mo-palavra { font-size: min(calc(48vw / var(--w)), 27svh); line-height: 1; letter-spacing: -0.045em; }
+  .anima .mo-passos .claro, .anima .mo-passos .claro .mo-palavra { color: var(--baunilha); }
+  .mo-passos p { margin-top: 1.3em; }
+  .anima .mo-passos p { font-size: clamp(1.13rem, 0.8rem + 0.95vw, 1.85rem); }
+  .anima .mo-final { position: absolute; z-index: 4; left: var(--margem); top: clamp(104px, 15svh, 170px); display: grid; gap: 20px; justify-items: start; visibility: hidden; }
+  .mo-final .guia { max-width: 27ch; }
+  .mo-final h2 { font-size: min(9vw, 17svh); color: var(--mirtilo); }
+
+  @media (max-width: 47.99rem), (max-width: 64rem) and (orientation: portrait) {
+    .anima .montagem { --topo: 25svh; height: 925svh; }
+    .anima .mo-pilha { height: calc((100svh - var(--topo) - 104px) * 1.7); }
+    /* a sombra seria refeita a cada quadro da calda: no celular ela sai */
+    .anima .mo-pilha { filter: none; }
+    /* a marca vai no alto, longe do sorvete, e só desce quando fica pronta */
+    .mo-nome { width: calc(100vw - 2 * var(--margem)); top: 26px; bottom: auto; transform-origin: 0 0; z-index: 5; }
+    .anima .mo-passos li:nth-child(n) { z-index: 4; top: calc(54px + 0.13 * (100vw - 2 * var(--margem))); left: var(--margem); right: var(--margem); width: auto; translate: none; display: block; text-align: left; }
+    .anima .mo-passos .mo-palavra { font-size: min(calc(88vw / var(--w)), 14svh, 23vw); }
+    .anima .mo-final { top: 40px; gap: 12px; }
+    .mo-final h2 { font-size: 17vw; }
+    .mo-final .guia { max-width: 25ch; font-size: 1.05rem; }
+    .mo-palco > .etiqueta { bottom: 10px; right: auto; left: var(--margem); font-size: 0.74rem; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .anima .mo-final { top: 18px; gap: 8px; } .mo-final h2 { font-size: 15svh; } .mo-final .guia { max-width: none; font-size: 1rem; }
+  }
+</style>

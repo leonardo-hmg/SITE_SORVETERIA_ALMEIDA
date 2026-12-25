@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '#montagem', nome: 'Montagem', cor: 'var(--creme)' },
+  { href: '#cardapio', nome: 'Cardápio', cor: 'var(--bola)' },
+  { href: '#historia', nome: 'História', cor: 'var(--cereja)' },
+  { href: '#visite', nome: 'Visite', cor: 'var(--baunilha)' },
+];
+---
+<header class="barra">
+  <a class="barra-marca" href="#topo" aria-label="Almeida, voltar ao início"><Logo /></a>
+  <button class="barra-abre" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <ul>
+      {links.map((l) => <li><a href={l.href} style={`--cor:${l.cor}`}><i aria-hidden="true"></i>{l.nome}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<style is:global>
+  .barra { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: start; padding: 0 var(--margem); pointer-events: none; transition: transform var(--medio) var(--pousa); }
+  .barra.escondida:not(:focus-within) { transform: translateY(-110%); }
+  .barra-marca { pointer-events: auto; padding: 26px 18px 14px; background: var(--baunilha); border-radius: 0 0 var(--raio-bloco) var(--raio-bloco); }
+  .barra-marca svg { width: clamp(104px, 10vw, 138px); }
+  .barra-marca .bola { transition: transform var(--medio) var(--mola); transform-box: fill-box; }
+  .barra-abre { pointer-events: auto; display: none; }
+  .menu { pointer-events: auto; background: var(--baunilha); border-radius: 0 0 var(--raio-bloco) var(--raio-bloco); }
+  .menu ul { display: flex; padding: 14px 8px 8px; }
+  .menu a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; font-weight: 700; text-decoration: none; }
+  .menu i { width: 8px; height: 8px; border-radius: 9px; background: var(--mirtilo); transition: transform var(--medio) var(--mola), height var(--medio) var(--mola); }
+  @media (hover: hover) {
+    .barra-marca:hover .bola { transform: translateY(-34px); }
+    .menu a:hover i { height: 22px; transform: rotate(20deg); }
+  }
+  @media (max-width: 47.99rem) {
+    .barra-abre { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 14px; padding: 0 18px; border: 0; border-radius: var(--raio-fenda); background: var(--calda); color: var(--baunilha); font-weight: 700; cursor: pointer; }
+    .barra-abre i { width: 14px; height: 14px; border-radius: 50%; background: var(--bola); transition: transform var(--medio) var(--mola), background var(--rapido); }
+    .barra-abre:active { transform: scale(1.04, 0.9); }
+    [aria-expanded="true"].barra-abre i { transform: scale(1.5); background: var(--creme); }
+    .barra-marca { position: relative; z-index: 2; padding: 20px 14px 11px; }
+    .menu { position: fixed; inset: 0; height: 100dvh; border-radius: 0; background: var(--mirtilo); color: var(--baunilha); --foco: var(--creme); display: grid; align-content: end; padding: 110px var(--margem) 44px; visibility: hidden; clip-path: circle(0 at calc(100% - 70px) 38px); transition: clip-path 560ms var(--pousa), visibility 0s 560ms; }
+    .menu.aberto { visibility: visible; clip-path: circle(150% at calc(100% - 70px) 38px); transition: clip-path 560ms var(--pousa), visibility 0s; }
+    .menu ul { display: grid; padding: 0; gap: 4px; }
+    .menu a { min-height: 64px; padding: 0; gap: 16px; font: 400 clamp(2.4rem, 13vw, 4rem)/1.1 var(--letreiro); letter-spacing: -0.03em; }
+    .menu i { width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--cor); transform: translateY(-120vh); transition: transform 700ms var(--mola); }
+    .menu.aberto i { transform: none; }
+    .menu.aberto li:nth-child(1) i { transition-delay: 330ms; } .menu.aberto li:nth-child(2) i { transition-delay: 260ms; } .menu.aberto li:nth-child(3) i { transition-delay: 190ms; } .menu.aberto li:nth-child(4) i { transition-delay: 120ms; }
+  }
+</style>
+<script>
+  import '../scripts/barra';
+</script>

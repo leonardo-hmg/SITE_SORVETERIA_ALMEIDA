@@ -1,0 +1,113 @@
+---
+import Img from '../components/Img.astro';
+import Curva from '../components/Curva.astro';
+// a: ângulo inicial em graus; raio em % do palco; l em vmin
+const ing = (n: string) => `ingredientes/${n}.png`;
+const cenas = [
+  { id: 'taca', nome: 'Taça', partes: ['Ta', 'ça'], texto: 'Comece pela cereja. Ou guarde para o fim.', fundo: 'var(--bola)', tinta: 'var(--calda)', letra: 'var(--mirtilo)', bola: 'bola-morango',
+    orbita: [{ i: 'banana-a', a: 10, l: 12 }, { i: 'morango-inteiro', a: 78, l: 17 }, { i: 'waffle-b', a: 150, l: 14 }, { i: 'respingo', a: 215, l: 13 }, { i: 'banana-b', a: 285, l: 12 }] },
+  { id: 'milkshake', nome: 'Milkshake', partes: ['Milk', 'shake'], texto: 'O canudo trabalha, você aproveita.', fundo: 'var(--mirtilo)', tinta: 'var(--baunilha)', letra: 'var(--creme)', bola: 'bola-chocolate',
+    orbita: [{ i: 'chocolate-a', a: 30, l: 13 }, { i: 'morango-metade', a: 105, l: 17 }, { i: 'cereja-a', a: 175, l: 14 }, { i: 'raspa', a: 240, l: 14 }, { i: 'chocolate-b', a: 320, l: 15 }] },
+];
+const retratos = [
+  { id: 'foto-morango', nome: 'Morango', corte: 'colherada' },
+  { id: 'foto-chocolate', nome: 'Chocolate', corte: 'cunha' },
+  { id: 'foto-baunilha', nome: 'Baunilha', corte: 'fenda' },
+];
+---
+<section class="destaques" id="destaques" aria-label="Destaques">
+  <div class="de-giro">
+    <div class="de-palco">
+      {cenas.map((c) => (
+        <article class="de-cena" data-cena={c.id} style={`--fundo:${c.fundo};--tinta:${c.tinta};--letra:${c.letra}`}>
+          <div class="de-fundo"></div>
+          <p class="de-nome" aria-hidden="true">{c.partes.map((p) => <span>{p}</span>)}</p>
+          <div class="de-orbita" aria-hidden="true">{c.orbita.map((o) => <span data-a={o.a} style={`width:${o.l}vmin`}><Img id={ing(o.i)} alt="" sizes={`${o.l}vmin`} larguras={[200, 360]} /></span>)}</div>
+          <div class="de-produto"><Img id={c.id} sizes="(max-width: 48rem) 86vw, 44vw" larguras={[480, 760, 1089]} /></div>
+          <div class="de-texto"><h2 class="sr">{c.nome}</h2><p class="recado">{c.texto}</p></div>
+          <span class="etiqueta">Imagem conceitual</span>
+          <div class="de-bola" aria-hidden="true"><Img id={c.bola} alt="" sizes="60vmin" larguras={[420, 760]} /></div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="de-tripla">
+    <div class="de-tripla-palco">
+      <p class="de-tres" aria-hidden="true"><span>Uma</span><span>duas</span><span>três</span></p>
+      <div class="de-tripla-img"><Img id="casquinha-tripla" sizes="(max-width: 48rem) 170vw, 96vw" larguras={[800, 1100, 1381]} /></div>
+      <div class="de-tripla-texto"><h2 class="sr">Uma, duas, três bolas</h2><p class="recado">Três bolas e nenhum arrependimento.</p></div>
+      <span class="etiqueta">Imagem conceitual</span>
+    </div>
+  </div>
+  <div class="de-perto">
+    <Curva cor="var(--calda)" />
+    <div class="de-perto-topo"><h2 data-titulo="cai">De perto é outra história</h2><p class="guia">Imagens conceituais. Os sabores da casa entram quando a loja confirmar a lista.</p></div>
+    <div class="de-retratos">
+      {retratos.map((r) => <figure class:list={['de-retrato', r.corte]}><div class="de-corte"><Img id={r.id} sizes="(max-width: 48rem) 90vw, 32vw" larguras={[480, 800, 1122]} /></div><figcaption>{r.nome}</figcaption></figure>)}
+    </div>
+  </div>
+</section>
+<style is:global>
+  .de-palco { position: relative; overflow: clip; }
+  .de-cena { position: relative; isolation: isolate; min-height: 100svh; overflow: clip; color: var(--tinta); }
+  html:not(.anima) .de-cena { background: var(--fundo); }
+  .de-fundo { position: absolute; inset: 0; background: var(--fundo); }
+  /* o produto entra no meio do nome: a palavra se lê inteira, com ele no lugar do hífen */
+  .de-nome { position: absolute; inset: 0; max-width: none; font: 400 min(18.6vw, 44svh)/1 var(--letreiro); letter-spacing: -0.05em; white-space: nowrap; color: var(--letra); }
+  .de-nome span { position: absolute; top: 50%; margin-top: -0.62em; right: calc(100% - var(--corte-e, 31.5%)); will-change: transform; }
+  .de-nome span + span { right: auto; left: var(--corte-d, 68%); }
+  [data-cena="milkshake"] { --corte-e: 31.5%; --corte-d: 60%; } [data-cena="milkshake"] .de-nome { font-size: 11vw; }
+  [data-cena="milkshake"] .de-produto { left: 46%; }
+  .de-produto { position: absolute; left: 50%; bottom: 4svh; height: min(86svh, 56vw); translate: -50%; z-index: 5; transform-origin: 50% 100%; }
+  .de-produto img { height: 100%; width: auto; max-width: none; filter: var(--sombra-produto); }
+  .de-orbita span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; } .de-orbita img { width: 100%; }
+  .de-texto { position: absolute; z-index: 60; left: var(--margem); bottom: 6svh; display: grid; gap: 8px; }
+  .de-texto .recado { max-width: 11em; }
+  .de-cena .etiqueta, .de-tripla .etiqueta { position: absolute; z-index: 60; right: 14px; bottom: 14px; }
+  .de-bola { display: none; }
+  .de-tripla { background: var(--creme); }
+  html:not(.anima) .de-tripla { padding-bottom: clamp(90px, 17vw, 260px); }
+  .de-tripla-palco { position: relative; isolation: isolate; height: 100svh; overflow: clip; color: var(--calda); }
+  .de-tripla-img { position: absolute; z-index: 2; left: 50%; bottom: -1px; height: min(82svh, 49vw); aspect-ratio: 1381 / 928; translate: -50% 0; transform-origin: 62% 100%; }
+  .de-tripla-img img { width: 100%; height: 100%; max-width: none; }
+  .de-tres { position: absolute; inset: 0; max-width: none; font: 400 min(12vw, 24svh)/0.9 var(--letreiro); letter-spacing: -0.05em; color: var(--mirtilo); }
+  .de-tres span { position: absolute; } .de-tres span:nth-child(1) { left: 4vw; top: 9svh; } .de-tres span:nth-child(2) { right: 4vw; top: 9svh; } .de-tres span:nth-child(3) { z-index: 3; left: 4vw; bottom: 5svh; }
+  .de-tripla-texto { position: absolute; z-index: 3; right: var(--margem); bottom: max(9svh, 58px); text-align: right; } .de-tripla-texto .recado { max-width: 7em; }
+  .anima .de-giro { height: 460svh; }
+  .anima .de-palco { position: sticky; top: 0; height: 100svh; background: var(--baunilha); }
+  .anima .de-cena { position: absolute; inset: 0; min-height: 0; visibility: hidden; }
+  /* 118vmin é o diâmetro da bola: o centro anda de -59vmin a 100vw + 59vmin. */
+  .anima .de-fundo { --x: calc(-59vmin + var(--rastro, 1) * (100vw + 118vmin)); clip-path: polygon(0 0, var(--x) 0, var(--x) 100%, 0 100%); }
+  .anima .de-cena:nth-child(even) .de-fundo { clip-path: polygon(100% 0, calc(100% - var(--x)) 0, calc(100% - var(--x)) 100%, 100% 100%); }
+  .anima .de-bola { display: block; position: absolute; z-index: 80; top: 50%; left: 0; width: 118vmin; margin: -56vmin 0 0 -59vmin; }
+  .anima .de-tripla { height: 250svh; } .anima .de-tripla-palco { position: sticky; top: 0; }
+
+  .de-perto { position: relative; background: var(--calda); color: var(--baunilha); --foco: var(--creme); padding: clamp(90px, 11vw, 180px) var(--margem) clamp(110px, 12vw, 200px); }
+  .de-perto-topo { display: grid; gap: 22px; margin-bottom: clamp(40px, 6vw, 90px); }
+  .de-perto-topo h2 { font-size: min(9.4vw, 9rem); max-width: 9.5em; }
+  .de-retratos { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: var(--calha); align-items: start; perspective: 1200px; }
+  .de-retrato:nth-child(2) { margin-top: 9vw; } .de-retrato:nth-child(3) { margin-top: 3vw; }
+  .de-corte { overflow: hidden; border-radius: var(--raio-imagem); aspect-ratio: 4 / 5; }
+  .de-corte img { width: 100%; height: 100%; object-fit: cover; }
+  .de-retrato figcaption { margin-top: 14px; font: 400 clamp(1.5rem, 2.8vw, 2.8rem)/1 var(--letreiro); letter-spacing: -0.03em; }
+  @media (max-width: 47.99rem), (max-width: 64rem) and (orientation: portrait) {
+    .de-nome, [data-cena="milkshake"] .de-nome { inset: 13svh var(--margem) auto; display: flex; justify-content: center; font-size: min(31vw, 17svh); }
+    .de-nome span, .de-nome span + span { position: static; margin: 0; }
+    [data-cena="milkshake"] .de-nome { top: 58px; flex-direction: column; font-size: min(26vw, 13svh); line-height: 0.84; } [data-cena="milkshake"] .de-nome span + span { align-self: flex-end; }
+    [data-cena="milkshake"] .de-produto { left: 50%; }
+    .de-produto { height: auto; width: min(88vw, 44svh); bottom: 17svh; } .de-produto img { height: auto; width: 100%; }
+    [data-cena="milkshake"] .de-produto { width: min(82vw, 37svh); }
+    .de-texto { bottom: 4svh; } .de-cena .etiqueta { bottom: auto; top: 14px; right: auto; left: 14px; }
+    .anima .de-giro { height: 380svh; } .anima .de-tripla { height: 190svh; }
+    .de-tripla-img { height: auto; width: min(172vw, 78svh); translate: -57% 0; }
+    .de-tres { font-size: min(30vw, 15svh); } .de-tres span:nth-child(1) { top: 11svh; } .de-tres span:nth-child(2) { top: calc(11svh + 0.9em); } .de-tres span:nth-child(3) { z-index: auto; bottom: auto; top: calc(11svh + 1.8em); }
+    .de-tripla-texto { right: auto; left: 14px; bottom: 14px; padding: 12px 16px; border-radius: var(--raio-bloco); background: var(--creme); text-align: left; } .de-tripla-texto .recado { max-width: 9em; }
+    .de-tripla .etiqueta { bottom: auto; top: 14px; right: auto; left: 14px; }
+  }
+  @media (max-width: 47.99rem) {
+    .de-perto-topo h2 { font-size: 13vw; }
+    .de-retratos { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .de-retrato:nth-child(n) { margin-top: 0; } .de-retrato:nth-child(even) { margin-left: 14vw; } .de-retrato:nth-child(odd) { margin-right: 8vw; }
+    .de-retrato figcaption { font-size: 2rem; }
+  }
+</style>

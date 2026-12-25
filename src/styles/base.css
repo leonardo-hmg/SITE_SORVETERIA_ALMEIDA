@@ -1,0 +1,51 @@
+@import "./tokens.css";
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 40px; }
+body { margin: 0; background: var(--baunilha); color: var(--calda); font: 400 var(--t-texto)/1.55 var(--leitura); }
+main, .rodape { overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1, h2, h3, .letreiro { font: 400 var(--t-titulo)/1.04 var(--letreiro); letter-spacing: -0.025em; text-wrap: balance; }
+h3 { font-size: var(--t-sub); line-height: 1.1; letter-spacing: -0.01em; }
+.guia { font-size: var(--t-guia); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
+.recado { font: italic 700 clamp(1.3rem, 1.1rem + 1vw, 1.95rem)/1.2 var(--recado); }
+.nota { font-size: var(--t-nota); line-height: 1.45; }
+:focus-visible { outline: 3px solid var(--foco, var(--calda)); outline-offset: 4px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 100; left: 12px; top: -80px; padding: 12px 18px; background: var(--creme); border-radius: var(--raio-bloco); }
+.pular:focus { top: 12px; }
+.forma { fill: currentColor; }
+.logo { --l: var(--mirtilo); --b: var(--bola); overflow: visible; }
+.logo.selo { --f: var(--mirtilo); --l: var(--baunilha); --s: var(--creme); }
+.neg .logo, .logo.neg { --l: var(--baunilha); }
+section { position: relative; }
+
+/* letras separadas por script */
+.palavra { display: inline-block; white-space: nowrap; }
+.letra { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+
+/* etiqueta automática das imagens conceituais */
+.etiqueta { display: inline-block; padding: 5px 12px; border-radius: var(--raio-fenda); background: var(--calda); color: var(--baunilha); font: 600 0.8rem/1.3 var(--leitura); }
+
+/* botão: a bola cresce e preenche; apertar amassa */
+.botao { --cor: var(--mirtilo); --tinta: var(--baunilha); --cheio: var(--cereja); --ponto: var(--bola); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px 0 20px; border: 0; border-radius: var(--raio-fenda); background: var(--cor); color: var(--tinta); font: 700 1.0625rem/1 var(--leitura); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform var(--medio) var(--mola); }
+.botao i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ponto); transition: transform var(--medio) var(--mola); }
+.botao::after { content: ""; position: absolute; z-index: -1; left: 20px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--cheio); transform: scale(0); transition: transform var(--medio) var(--pousa); }
+.botao.creme { --cor: var(--creme); --tinta: var(--calda); --cheio: var(--bola); --ponto: var(--cereja); }
+.botao.baunilha { --cor: var(--baunilha); --tinta: var(--calda); --cheio: var(--creme); --ponto: var(--mirtilo); }
+.botao:active { transform: scale(1.03, 0.9); transition-duration: 60ms; }
+@media (hover: hover) {
+  .botao:hover::after { transform: scale(60); }
+  .botao:hover i { transform: translateY(-3px) scale(1.15); }
+}
+
+/* borda que derrete */
+.derrete { position: absolute; z-index: 5; left: 0; top: -1px; width: 100%; height: clamp(120px, 20vw, 300px); max-width: none; pointer-events: none; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}

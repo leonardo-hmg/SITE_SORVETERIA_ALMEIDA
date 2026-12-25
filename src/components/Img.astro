@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { imagem } from '../config/imagens';
+interface Props { id: string; sizes: string; larguras?: number[]; class?: string; alt?: string; ansioso?: boolean; fetchpriority?: 'high' | 'low'; style?: string; qualidade?: number; [k: `data-${string}`]: unknown }
+const { id, sizes, larguras = [320, 640, 960], class: c, alt, ansioso = false, style, qualidade = 78, ...resto } = Astro.props;
+const { src, alt: padrao } = imagem(id);
+const widths = [...new Set([...larguras.filter((l) => l < src.width), Math.min(src.width, Math.max(...larguras))])];
+---
+<Image src={src} alt={alt ?? padrao} widths={widths} sizes={sizes} format="webp" quality={qualidade} class={c} style={style}
+  loading={ansioso ? 'eager' : 'lazy'} decoding="async" draggable="false" {...resto} />

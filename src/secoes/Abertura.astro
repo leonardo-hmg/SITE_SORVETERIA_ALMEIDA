@@ -1,0 +1,123 @@
+---
+import Img from '../components/Img.astro';
+import Botao from '../components/Botao.astro';
+import Forma from '../components/Forma.astro';
+import { letras, letraA, compacta } from '../config/marca';
+
+// x e y em % do palco; l é a largura em vmin; prof: quanto maior, mais perto da câmera.
+const soltos = [
+  { id: 'ingredientes/morango-inteiro.png', x: 57, y: 59, l: 17, prof: 1.1, giro: -12 },
+  { id: 'ingredientes/cereja-a.png', x: 92, y: 30, l: 14, prof: 1.3, giro: 10 },
+  { id: 'ingredientes/chocolate-a.png', x: 63, y: 42, l: 10, prof: 0.7, giro: 24 },
+  { id: 'ingredientes/waffle.png', x: 96, y: 55, l: 15, prof: 1, giro: 14 },
+  { id: 'ingredientes/banana-a.png', x: 69, y: 11, l: 8, prof: 0.6, giro: -20 },
+  { id: 'ingredientes/raspa.png', x: 87, y: 9, l: 10, prof: 0.6, giro: 8 },
+  { id: 'ingredientes/morango-metade.png', x: 1, y: 61, l: 24, prof: 2.1, giro: 18, perto: true },
+  { id: 'ingredientes/chocolate-b.png', x: 100, y: 80, l: 22, prof: 2.6, giro: -16, perto: true },
+];
+---
+<section class="abertura" id="topo" aria-label="Abertura">
+  <div class="ab-palco">
+    <div class="ab-camera">
+      <div class="ab-sol" aria-hidden="true"></div>
+      <Forma nome="estrela" class="ab-estrela" />
+      <div class="ab-soltos atras" aria-hidden="true">
+        {soltos.filter((s) => !s.perto).map((s) => (
+          <span class="ab-solto" style={`left:${s.x}%;top:${s.y}%;width:${s.l}vmin`}><span data-prof={s.prof}><Img id={s.id} alt="" sizes={`${s.l}vmin`} larguras={[160, 280, 400]} style={`rotate:${s.giro}deg`} ansioso /></span></span>
+        ))}
+      </div>
+      <div class="ab-nome">
+        <svg class="ab-linha" viewBox="0 0 984 296" aria-hidden="true">
+          {letras.map((l) => <g transform={`translate(${l.x} ${l.y})`}><path class="ab-letra" fill="var(--baunilha)" fill-rule="evenodd" d={l.d} /></g>)}
+        </svg>
+        <svg class="ab-bloco" viewBox="0 0 440 691" aria-hidden="true">
+          {compacta.map((l) => <g transform={`translate(${l.x} ${l.y})`}><path class="ab-letra" fill="var(--baunilha)" fill-rule="evenodd" d={l.d} /></g>)}
+        </svg>
+        <div class="ab-ultimo" role="img" aria-label="O último A de Almeida, virado, é uma casquinha com sorvete">
+          <div class="ab-vira">
+            <svg class="ab-a" viewBox="0 0 246 296" aria-hidden="true"><path fill="var(--baunilha)" fill-rule="evenodd" d={letraA} /></svg>
+            <Img id="montagem/casquinha.webp" alt="" class="peca ab-casquinha" sizes="(max-width: 48rem) 34vw, 16vw" larguras={[320, 520]} ansioso />
+          </div>
+          <Img id="montagem/bola-chocolate.webp" alt="" class="peca ab-chocolate" sizes="(max-width: 48rem) 44vw, 20vw" larguras={[320, 520]} ansioso />
+          <Img id="montagem/bola-morango.webp" alt="" class="peca ab-morango" sizes="(max-width: 48rem) 42vw, 19vw" larguras={[320, 520]} ansioso />
+          <Img id="montagem/completo.webp" alt="" class="peca ab-completo" sizes="(max-width: 48rem) 56vw, 25vw" larguras={[420, 640, 900]} ansioso fetchpriority="high" />
+        </div>
+      </div>
+      <div class="ab-soltos frente" aria-hidden="true">
+        {soltos.filter((s) => s.perto).map((s) => (
+          <span class="ab-solto" style={`left:${s.x}%;top:${s.y}%;width:${s.l}vmin`}><span data-prof={s.prof}><Img id={s.id} alt="" sizes={`${s.l}vmin`} larguras={[280, 480]} style={`rotate:${s.giro}deg`} ansioso /></span></span>
+        ))}
+      </div>
+    </div>
+    <div class="ab-texto">
+      <h1><span class="ab-l1" data-l>Vire o A.</span> <span class="ab-l2"><span data-l>Virou</span> <span data-l>sorvete.</span></span></h1>
+      <div class="ab-apoio">
+        <p class="guia">Sorveteria Almeida, na Sagrada Família. Role para montar o seu.</p>
+        <div><Botao href="#cardapio" tom="creme">Ver o cardápio</Botao></div>
+      </div>
+    </div>
+    <span class="etiqueta ab-etiqueta">Site de demonstração, imagem conceitual</span>
+  </div>
+</section>
+<style is:global>
+  .abertura { background: var(--mirtilo); color: var(--baunilha); --foco: var(--creme); --u: min(calc(90vw / 1257), calc(86svh / 712)); }
+  .ab-palco { position: relative; height: 100svh; min-height: 560px; overflow: clip; isolation: isolate; }
+  .ab-camera, .ab-soltos { position: absolute; inset: 0; }
+  .ab-soltos { pointer-events: none; }
+  .ab-soltos.atras { z-index: 1; } .ab-nome { z-index: 2; } .ab-soltos.frente { z-index: 3; }
+  .ab-solto, .ab-solto > span { display: block; }
+  .ab-solto { position: absolute; translate: -50% -50%; }
+  .ab-solto img { width: 100%; }
+  .frente .ab-solto img { filter: blur(3px); }
+  .ab-nome { position: absolute; left: var(--margem); bottom: 0; width: calc(1257 * var(--u)); height: calc(712 * var(--u)); }
+  .ab-linha { position: absolute; left: 0; bottom: 0; width: calc(984 * var(--u)); overflow: visible; }
+  .ab-bloco { display: none; }
+  .ab-ultimo { position: absolute; left: calc(947 * var(--u)); bottom: calc(-4 * var(--u)); width: calc(330 * var(--u)); aspect-ratio: 1520 / 3280; filter: var(--sombra-produto); }
+  .ab-vira { position: absolute; inset: 0; transform-origin: 50% 79.2%; }
+  .ab-a { display: none; position: absolute; left: 12.7%; bottom: 0.5%; width: 74.6%; }
+  .peca { position: absolute; max-width: none; }
+  .ab-casquinha { left: 20.461%; top: 46.372%; width: 59.145%; height: 53.018%; }
+  .ab-chocolate { left: 10.658%; top: 29.207%; width: 78.75%; height: 30.213%; }
+  .ab-morango { left: 14.079%; top: 11.006%; width: 73.026%; height: 27.957%; }
+  .ab-completo { inset: 0; width: 100%; height: 100%; }
+  .ab-sol { position: absolute; border-radius: 50%; width: calc(600 * var(--u)); aspect-ratio: 1; background: var(--creme); left: calc(var(--margem) + 850 * var(--u)); bottom: calc(120 * var(--u)); }
+  .ab-estrela { position: absolute; width: calc(150 * var(--u)); color: var(--cereja); left: calc(var(--margem) + 800 * var(--u)); bottom: calc(560 * var(--u)); }
+  .ab-texto { position: absolute; z-index: 4; left: var(--margem); top: clamp(104px, 15svh, 170px); display: grid; gap: clamp(18px, 3svh, 34px); }
+  .ab-texto h1 { font-size: min(6.5vw, 13.4svh); line-height: 0.98; letter-spacing: -0.035em; text-wrap: nowrap; }
+  .ab-l1, .ab-l2 { display: block; width: max-content; }
+  .ab-apoio { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+  .ab-apoio .guia { max-width: 27ch; }
+  .ab-etiqueta { position: absolute; z-index: 4; right: 14px; bottom: 14px; }
+  .anima .abertura { height: 190svh; }
+  .anima .ab-palco { position: sticky; top: 0; }
+  .anima .ab-a { display: block; }
+
+  @media (max-width: 47.99rem), (max-width: 64rem) and (orientation: portrait) {
+    .abertura { --u: min(calc(54vw / 440), calc((100svh - 250px - 3 * min(13.4vw, 8.4svh)) / 760)); }
+    .ab-nome { width: auto; right: 0; bottom: 44px; height: calc(960 * var(--u)); }
+    .ab-linha { display: none; }
+    .ab-bloco { display: block; position: absolute; left: 0; bottom: 0; width: calc(440 * var(--u)); overflow: visible; }
+    /* no celular o sorvete é maior que a letra que substitui */
+    .ab-ultimo { left: auto; right: -6.5vw; bottom: calc(-6 * var(--u)); width: calc(428 * var(--u)); }
+    .ab-sol { left: auto; right: -24vw; width: min(84vw, calc(690 * var(--u))); bottom: 22vw; }
+    .ab-texto { top: 88px; right: var(--margem); gap: 16px; }
+    .ab-texto h1 { font-size: min(13.4vw, 8.4svh); line-height: 0.96; text-wrap: wrap; }
+    .ab-apoio { max-width: max(290px, 46vw); } .ab-apoio .guia { font-size: 1.05rem; }
+    .ab-l2 > span { display: block; width: max-content; }
+    .ab-solto:nth-child(1), .ab-solto:nth-child(6), .ab-estrela { display: none; }
+    .atras .ab-solto:nth-child(2) { left: 90% !important; top: 14% !important; width: 21vmin !important; }
+    .atras .ab-solto:nth-child(3) { left: 66% !important; top: 41% !important; width: 13vmin !important; }
+    .atras .ab-solto:nth-child(4) { left: 95% !important; top: 31% !important; width: 17vmin !important; }
+    .atras .ab-solto:nth-child(5) { left: 48% !important; top: 47% !important; width: 13vmin !important; }
+    .frente .ab-solto:nth-child(n) { display: none; }
+    .ab-etiqueta { right: auto; left: var(--margem); bottom: 10px; font-size: 0.74rem; }
+    .anima .abertura { height: 165svh; }
+  }
+  @media (max-width: 47.99rem) and (max-height: 700px) { .atras .ab-solto:nth-child(3), .atras .ab-solto:nth-child(5) { display: none; } }
+  @media (max-width: 75rem) and (orientation: landscape) { .atras .ab-solto:nth-child(3) { display: none; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ab-palco { min-height: 300px; } .ab-texto { top: 78px; gap: 10px; } .ab-texto h1 { font-size: min(5.4vw, 11svh); }
+    .ab-apoio { flex-wrap: nowrap; gap: 14px; } .ab-apoio .guia { max-width: 21ch; font-size: 0.95rem; line-height: 1.3; }
+    .atras .ab-solto:nth-child(1), .frente .ab-solto:nth-child(1) { display: none; }
+  }
+</style>

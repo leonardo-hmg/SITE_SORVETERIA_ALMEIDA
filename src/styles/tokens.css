@@ -1,0 +1,39 @@
+/* Sorveteria Almeida V2: tokens da identidade aprovada. */
+@font-face { font-family: "Dela Gothic One"; src: url(../assets/fontes/dela.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(../assets/fontes/schibsted.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Sansita"; src: url(../assets/fontes/sansita.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  /* cor */
+  --mirtilo: #2b4bd1;
+  --cereja: #e1301e;
+  --morango: #ffb3cb;
+  --bola: #ff9dbb;
+  --creme: #ffdf5e;
+  --baunilha: #fff3df;
+  --calda: #3b1210;
+  /* tipo */
+  --letreiro: "Dela Gothic One", "Arial Black", system-ui, sans-serif;
+  --leitura: "Schibsted Grotesk", system-ui, sans-serif;
+  --recado: "Sansita", Georgia, serif;
+  --t-letreiro: clamp(3rem, 1rem + 8.4vw, 9rem);
+  --t-titulo: clamp(2.3rem, 1.1rem + 5vw, 5.75rem);
+  --t-sub: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+  --t-guia: clamp(1.13rem, 0.95rem + 0.62vw, 1.65rem);
+  --t-texto: 1.0625rem;
+  --t-nota: 0.96rem;
+  /* espaço */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 20px; --e5: 32px; --e6: 52px; --e7: 84px; --e8: 136px;
+  --margem: clamp(18px, 5vw, 84px);
+  --calha: clamp(14px, 2.2vw, 28px);
+  /* raio: canto externo discreto, vão totalmente redondo (a regra das letras) */
+  --raio-bloco: 10px;
+  --raio-imagem: 28px;
+  --raio-fenda: 999px;
+  /* sombra: só o contato do produto com o fundo */
+  --sombra-produto: drop-shadow(0 22px 18px rgb(59 18 16 / 0.28));
+  /* movimento */
+  --mola: cubic-bezier(0.3, 1.55, 0.5, 1);
+  --pousa: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rapido: 180ms; --medio: 420ms; --cena: 900ms;
+}

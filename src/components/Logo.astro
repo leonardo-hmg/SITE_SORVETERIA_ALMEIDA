@@ -1,0 +1,16 @@
+---
+import { letras, letraA, selo } from '../config/marca';
+interface Props { versao?: 'horizontal' | 'simbolo' | 'selo'; class?: string }
+const { versao = 'horizontal', class: c } = Astro.props;
+---
+{versao === 'selo' ? (
+  <svg viewBox="-180 -180 360 360" class:list={['logo', 'selo', c]} aria-hidden="true" set:html={selo} />
+) : (
+  <svg viewBox={versao === 'simbolo' ? '0 -84 246 380' : '0 -84 1236 380'} class:list={['logo', c]} aria-hidden="true">
+    {versao === 'horizontal' && letras.map((l) => <path class={`l l-${l.id}`} transform={`translate(${l.x} ${l.y})`} fill="var(--l)" fill-rule="evenodd" d={l.d} />)}
+    <g transform={versao === 'horizontal' ? 'translate(990 0)' : undefined}>
+      <path class="l l-ultimo" transform="translate(0 296) scale(1 -1)" fill="var(--l)" fill-rule="evenodd" d={letraA} />
+      <circle class="bola" cx="123" cy="0" r="84" fill="var(--b)" />
+    </g>
+  </svg>
+)}

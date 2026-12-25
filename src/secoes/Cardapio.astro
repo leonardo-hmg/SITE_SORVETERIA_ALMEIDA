@@ -1,0 +1,93 @@
+---
+import Img from '../components/Img.astro';
+import Forma from '../components/Forma.astro';
+import Xadrez from '../components/Xadrez.astro';
+import { categorias } from '../config/cardapio';
+---
+<section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+  <Xadrez cor="var(--baunilha)" acento="var(--mirtilo)" />
+  <div class="ca-topo">
+    <h2 id="t-cardapio" data-titulo="cai">Cardápio</h2>
+    <p class="ca-aviso"><strong>Cardápio de demonstração.</strong> Os itens, sabores e preços de verdade entram com a loja.</p>
+  </div>
+  <div class="ca-corpo">
+    <div class="ca-lista" role="tablist" aria-label="Categorias de exemplo">
+      {categorias.map((c, i) => (
+        <button role="tab" id={`aba-${c.id}`} aria-controls={`painel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--cor:${c.fundo}`}><i aria-hidden="true"></i>{c.nome}</button>
+      ))}
+    </div>
+    <div class="ca-palco">
+      {categorias.map((c, i) => (
+        <div class:list={['ca-painel', { atual: i === 0 }]} role="tabpanel" id={`painel-${c.id}`} aria-labelledby={`aba-${c.id}`} tabindex="0" inert={i !== 0} style={`--fundo:${c.fundo};--tinta:${c.tinta};--detalhe:${c.detalhe}`}>
+          <div class="ca-cor">
+            {c.produto && <Forma nome={c.forma} class="ca-forma" />}
+            {c.produto ? (
+              <div class:list={['ca-produto', c.id]}>{c.produto.map((p) => <Img id={p} sizes="(max-width: 48rem) 80vw, 34vw" larguras={[420, 700, 1000]} />)}</div>
+            ) : (
+              <div class="ca-vaga"><Forma nome={c.forma} /><span>Espaço para a próxima foto</span></div>
+            )}
+            <p class="recado ca-frase">{c.frase}</p>
+            {c.produto && <span class="etiqueta">Imagem conceitual</span>}
+          </div>
+          <ul class="ca-itens">
+            {c.itens.map((item) => (
+              <li class:list={{ reservado: item.reservado }}><span class="ca-nome">{item.nome}</span><span class="nota">{item.detalhe}</span><span class="ca-preco">{item.preco}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:global>
+  .cardapio { background: var(--baunilha); padding: clamp(48px, 4.6vw, 80px) var(--margem) clamp(60px, 6vw, 110px); }
+  .ca-topo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 20px 40px; margin-bottom: clamp(18px, 2vw, 32px); }
+  .ca-topo h2 { font-size: min(12.4vw, 13rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--mirtilo); }
+  .ca-aviso { max-width: 34ch; justify-self: end; margin-bottom: 1.1vw; padding: 14px 18px; border-radius: var(--raio-bloco); background: var(--creme); line-height: 1.4; }
+  .ca-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 3vw, 56px); }
+  /* a lista acompanha a leitura; o palco e os itens cabem juntos na tela */
+  .ca-lista { display: grid; align-content: start; align-self: start; position: sticky; top: 13svh; margin-top: clamp(58px, 5vw, 78px); }
+  .ca-lista button { position: relative; display: flex; align-items: center; gap: 0.35em; padding: 0.16em 0; border: 0; background: none; text-align: left; cursor: pointer; font: 400 clamp(1.8rem, 4.1vw, 4.6rem)/1.14 var(--letreiro); letter-spacing: -0.035em; color: var(--calda); transition: transform var(--medio) var(--mola); }
+  .ca-lista i { flex: none; width: 0.36em; height: 0.36em; border-radius: 1em; background: var(--cor); box-shadow: 0 0 0 2px var(--calda); transition: height var(--medio) var(--mola), width var(--medio) var(--mola); }
+  .ca-lista [aria-selected="true"] { color: var(--mirtilo); transform: translateX(0.2em); }
+  .ca-lista [aria-selected="true"] i { width: 0.62em; height: 0.62em; }
+  @media (hover: hover) { .ca-lista button:hover { transform: translateX(0.2em); } .ca-lista [aria-selected="false"]:hover i { height: 0.8em; } }
+  .ca-palco { display: grid; }
+  .ca-painel { grid-area: 1 / 1; visibility: hidden; display: grid; align-content: start; gap: 6px; }
+  .ca-painel.atual { visibility: visible; z-index: 2; }
+  .ca-painel.saindo { visibility: visible; z-index: 1; }
+  .ca-painel.saindo .ca-itens { visibility: hidden; }
+  .ca-cor { position: relative; height: clamp(340px, min(52svh, 40vw + 80px), 600px); margin-top: clamp(58px, 5vw, 78px); border-radius: var(--raio-imagem); background: var(--fundo); color: var(--tinta); }
+  .ca-forma { position: absolute; width: 30%; left: 13%; top: 9%; color: var(--detalhe); }
+  .ca-produto { position: absolute; right: 4%; bottom: 0; width: 60%; height: 114%; display: flex; justify-content: center; align-items: end; transform-origin: 50% 100%; }
+  .ca-produto img { max-width: none; width: auto; height: 100%; filter: var(--sombra-produto); }
+  /* a foto termina no corte de baixo: só esse lado é aparado */
+  .ca-produto.casquinhas { clip-path: inset(-100vh -100vw 0 -100vw); }
+  .ca-produto.tacas, .ca-produto.milkshakes { bottom: 5%; height: 108%; }
+  .ca-produto.tacas { right: 2%; }
+  .ca-produto.potes { right: 3%; bottom: 13%; height: 60%; width: 72%; justify-content: end; }
+  .ca-produto.potes img { height: 92%; } .ca-produto.potes img + img { margin-left: -17%; height: 108%; }
+  .ca-frase { position: absolute; left: 5%; bottom: 7%; max-width: 6.4em; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.08; text-wrap: balance; z-index: 2; }
+  .ca-cor .etiqueta { position: absolute; left: 5%; top: 5%; }
+  .ca-vaga { position: absolute; right: 7%; top: 9%; bottom: 9%; width: 45%; border: 3px dashed; border-radius: 40vw 40vw var(--raio-bloco) var(--raio-bloco); display: grid; place-content: center; justify-items: center; gap: 18px; font-weight: 700; }
+  .ca-vaga svg { width: clamp(90px, 13vw, 190px); color: var(--cereja); }
+  .ca-itens li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 20px; padding: 13px 4px; border-bottom: 2px solid var(--calda); }
+  .ca-nome { font: 400 clamp(1.15rem, 1.7vw, 1.6rem)/1.2 var(--letreiro); } .ca-itens .nota { grid-row: 2; }
+  .ca-preco { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 400 1.1rem/1 var(--letreiro); padding: 12px 16px; border-radius: var(--raio-fenda); border: 2px dashed; }
+  @media (max-width: 60rem) { .ca-topo { grid-template-columns: minmax(0, 1fr); } .ca-aviso { max-width: 44ch; justify-self: start; } }
+  @media (max-width: 47.99rem) {
+    .ca-topo h2 { font-size: 16.6vw; }
+    .ca-corpo { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .ca-lista { position: static; align-self: auto; min-width: 0; margin-top: 0; display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--margem)); padding: 6px var(--margem) 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .ca-lista button { flex: none; min-height: 48px; padding: 0 18px 0 14px; font-size: 1.15rem; letter-spacing: -0.02em; border: 2px solid var(--calda); border-radius: var(--raio-fenda); scroll-snap-align: center; }
+    .ca-lista [aria-selected="true"], .ca-lista button:hover { transform: none; } .ca-lista [aria-selected="true"] { background: var(--calda); color: var(--baunilha); }
+    .ca-lista i, .ca-lista [aria-selected="true"] i { width: 12px; height: 12px; } .ca-lista [aria-selected="true"] i { height: 22px; }
+    .ca-cor { height: 122vw; margin-top: 14px; }
+    .ca-forma { width: 40%; left: 58%; top: 20%; }
+    .ca-produto { right: 0; width: 100%; height: 90%; } .ca-produto.casquinhas { height: 72%; }
+    .ca-produto.tacas, .ca-produto.milkshakes { height: 73%; bottom: 5%; right: 0; } .ca-produto.milkshakes { justify-content: end; }
+    .ca-produto.potes { width: 100%; height: 38%; right: 0; bottom: 12%; justify-content: center; }
+    .ca-frase { bottom: auto; top: 12%; left: 6%; max-width: 9em; font-size: 1.75rem; }
+    .ca-vaga { left: 14%; right: 14%; width: auto; top: 34%; bottom: 7%; }
+  }
+</style>

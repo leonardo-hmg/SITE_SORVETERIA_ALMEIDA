@@ -1,0 +1,40 @@
+---
+import Curva from '../components/Curva.astro';
+import { letras, letraA } from '../config/marca';
+import { loja } from '../config/loja';
+---
+<footer class="rodape">
+  <Curva cor="var(--mirtilo)" />
+  <div class="ro-topo">
+    <div>
+      <p class="letreiro">Até a próxima bola.</p>
+      <p class="ro-loja">{loja.rua}, {loja.numero}, {loja.unidade}<br />Todos os dias, {loja.abre} às {loja.fecha}<br /><a href={loja.whatsapp} target="_blank" rel="noopener">WhatsApp (31) 99744-1615</a></p>
+    </div>
+    <nav aria-label="Rodapé"><ul><li><a href="#montagem">Montagem</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#historia">História</a></li><li><a href="#visite">Visite</a></li><li><a href={loja.mapa} target="_blank" rel="noopener">Google Maps</a></li></ul></nav>
+  </div>
+  <div class="ro-nome">
+    <svg viewBox="0 -84 1236 380" role="img" aria-label="Almeida">
+      {letras.map((l) => <g transform={`translate(${l.x} ${l.y})`}><path class="ro-letra" fill="var(--baunilha)" fill-rule="evenodd" d={l.d} /></g>)}
+      <g transform="translate(990 0)"><g class="ro-a"><path transform="translate(0 296) scale(1 -1)" fill="var(--baunilha)" fill-rule="evenodd" d={letraA} /></g><circle class="ro-bola" cx="123" cy="0" r="84" fill="var(--bola)" /></g>
+    </svg>
+    <button type="button" class="ro-vira"><span class="sr">Virar o A de novo</span></button>
+  </div>
+  <p class="nota ro-aviso">Site de demonstração, unidade {loja.unidade}. Ainda não é um canal oficial da loja, e cardápio e história são espaços de exemplo. As imagens são conceituais e não mostram os produtos nem o espaço reais.</p>
+</footer>
+<style is:global>
+  .rodape { position: relative; background: var(--mirtilo); color: var(--baunilha); --foco: var(--creme); padding: clamp(30px, 4vw, 70px) var(--margem) 26px; }
+  .ro-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 30px; }
+  .ro-topo .letreiro { font-size: clamp(2.2rem, 5.2vw, 5.4rem); max-width: 7em; line-height: 1.12; }
+  .ro-loja { margin-top: 22px; line-height: 1.7; }
+  .ro-topo ul { display: grid; grid-template-columns: auto auto; gap: 0 34px; }
+  .ro-topo a { display: flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: transparent; transition: text-decoration-color var(--rapido); }
+  .ro-topo a:hover { text-decoration-color: currentColor; }
+  /* o menu fica fora da raia por onde a bola cai */
+  @media (min-width: 48rem) { .ro-topo nav { margin-right: 21vw; } }
+  .ro-nome { position: relative; margin-top: clamp(80px, 11vw, 190px); }
+  .ro-nome svg { width: 100%; overflow: visible; }
+  .ro-letra { transform-box: fill-box; transform-origin: 50% 100%; }
+  .ro-a { transform-box: fill-box; transform-origin: 50% 50%; } .ro-bola { transform-box: fill-box; transform-origin: 50% 100%; }
+  .ro-vira { position: absolute; right: 0; bottom: 0; width: 20%; height: 100%; border: 0; background: none; cursor: pointer; }
+  .ro-aviso { margin-top: 30px; max-width: 74ch; }
+</style>

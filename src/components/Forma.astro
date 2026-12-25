@@ -1,0 +1,6 @@
+---
+import { formas, type NomeForma } from '../config/formas';
+interface Props { nome: NomeForma; class?: string; style?: string }
+const { nome, class: c, style } = Astro.props;
+---
+<svg viewBox="0 0 100 100" class:list={['forma', c]} style={style} aria-hidden="true" set:html={formas[nome]} />

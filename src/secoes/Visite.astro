@@ -1,0 +1,52 @@
+---
+import Botao from '../components/Botao.astro';
+import Logo from '../components/Logo.astro';
+import { loja, contato } from '../config/loja';
+const n = 12;
+---
+<section class="visite" id="visite" aria-labelledby="t-visite">
+  <div class="vi-toldo" aria-hidden="true">{Array.from({ length: n }, () => <i></i>)}</div>
+  <div class="vi-quadro">
+    <div class="vi-mapa">
+      {/* A placa fica por baixo: aparece se o mapa não puder carregar (sem internet ou página que bloqueia o Google). */}
+      <a class="vi-placa" href={loja.mapa} target="_blank" rel="noopener"><span>{loja.rua}</span><strong>{loja.numero}</strong><span>{loja.unidade}</span><em>Ver no Google Maps</em></a>
+      <iframe src={loja.mapaIncorporado} title={`Mapa do Google: ${loja.nome}, ${loja.rua}, ${loja.numero}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <Logo versao="simbolo" class="vi-pino" />
+  </div>
+  <div class="vi-texto">
+    <h2 id="t-visite" data-titulo="cai">Passe na {loja.unidade}</h2>
+    <p class="vi-agora" data-abre={loja.abre} data-fecha={loja.fecha} hidden><i aria-hidden="true"></i><span></span></p>
+    <dl>{contato.map((d) => <div><dt>{d.rotulo}</dt><dd>{d.status === 'confirmado' ? <>{d.href ? <a href={d.href} {...(d.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{d.valor}</a> : d.valor}{d.nota && <small>{d.nota}</small>}</> : <span class="espera">A confirmar com a loja</span>}</dd></div>)}</dl>
+    <div class="vi-botoes"><Botao href={loja.whatsapp} externo>Chamar no WhatsApp</Botao><Botao href={loja.mapa} tom="baunilha" externo>Traçar rota</Botao></div>
+  </div>
+</section>
+<style is:global>
+  .visite { background: var(--morango); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(30px, 6vw, 110px); align-items: center; padding: clamp(170px, 19vw, 300px) var(--margem) clamp(170px, 21vw, 340px); }
+  .vi-toldo { position: absolute; left: 0; right: 0; top: -1px; height: clamp(90px, 11vw, 170px); display: grid; grid-template-columns: repeat(12, 1fr); }
+  .vi-toldo i { background: var(--cereja); border-radius: 0 0 50vw 50vw; transform-origin: 50% 0; margin: 0 -0.5px; } .vi-toldo i:nth-child(even) { background: var(--baunilha); }
+  .vi-quadro { position: relative; }
+  .vi-mapa { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--raio-imagem); background: var(--creme); }
+  .vi-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--baunilha); }
+  .sem-mapa iframe { display: none; }
+  /* placa de rua */
+  .vi-placa { position: absolute; inset: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqi; color: var(--mirtilo); text-align: center; text-decoration: none; }
+  .vi-placa::before { content: ""; position: absolute; inset: 14px; border: 3px solid; border-radius: 16px; pointer-events: none; }
+  .vi-placa span { font: 400 5.4cqi/1.15 var(--letreiro); letter-spacing: -0.02em; } .vi-placa strong { font: 400 31cqi/0.95 var(--letreiro); letter-spacing: -0.05em; color: var(--cereja); }
+  .vi-placa em { margin-top: 3cqi; font: 700 1.0625rem/1.4 var(--leitura); color: var(--calda); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .vi-pino { position: absolute; right: -5%; top: -15%; width: 21%; pointer-events: none; }
+  .vi-texto { display: grid; gap: 24px; justify-items: start; }
+  .vi-texto h2 { font-size: min(7.4vw, 7.4rem); color: var(--mirtilo); }
+  .vi-texto dl { width: 100%; border-top: 3px solid var(--calda); }
+  .vi-texto dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 15px 0; border-bottom: 3px solid var(--calda); }
+  .vi-texto dt { font: 400 1.2rem/1.3 var(--letreiro); } .vi-texto dd { text-align: right; text-wrap: balance; font-weight: 600; } .vi-texto small { display: block; font-size: var(--t-nota); font-weight: 400; } .vi-texto .espera { white-space: nowrap; }
+  .vi-texto dd a { display: inline-block; padding: 10px 0; margin: -10px 0; text-decoration-thickness: 2px; }
+  .vi-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .vi-agora { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-guia); font-weight: 700; } .vi-agora[hidden] { display: none; }
+  .vi-agora i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--cereja); } .vi-agora.aberto i { background: var(--mirtilo); }
+  @media (max-width: 47.99rem) {
+    .visite { grid-template-columns: minmax(0, 1fr); padding-top: 150px; }
+    .vi-texto { order: -1; } .vi-texto h2 { font-size: 13vw; } .vi-pino { right: 1%; }
+    .vi-toldo { grid-template-columns: repeat(7, 1fr); } .vi-toldo i:nth-child(n + 8) { display: none; }
+  }
+</style>

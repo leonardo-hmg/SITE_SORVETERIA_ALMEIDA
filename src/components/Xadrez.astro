@@ -1,0 +1,16 @@
+---
+/** Passagem em quadriculado: as peças crescem de baixo para cima até fechar a cor da próxima seção. */
+interface Props { cor: string; acento: string }
+const { cor, acento } = Astro.props;
+const n = 14, linhas = 4;
+---
+<div class="xadrez" data-xadrez style={`--cor:${cor};--ac:${acento};--n:${n}`} aria-hidden="true">
+  {Array.from({ length: n * linhas }, (_, i) => <i class:list={{ ac: ((i % n) + Math.floor(i / n)) % 2 === 1 && Math.floor(i / n) < linhas - 1 }}></i>)}
+</div>
+<style is:global>
+  .xadrez { position: absolute; z-index: 4; left: 0; right: 0; bottom: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); pointer-events: none; margin-bottom: -1px; }
+  .xadrez i { aspect-ratio: 1; background: var(--cor); margin: -0.5px; }
+  .xadrez i.ac { background: var(--ac); }
+  html:not(.anima) .xadrez i:nth-child(-n + 28) { visibility: hidden; }
+  @media (max-width: 47.99rem) { .xadrez { --n: 7 !important; } }
+</style>

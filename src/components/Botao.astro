@@ -1,0 +1,5 @@
+---
+interface Props { href: string; tom?: 'mirtilo' | 'creme' | 'baunilha'; externo?: boolean; class?: string }
+const { href, tom = 'mirtilo', externo, class: c } = Astro.props;
+---
+<a class:list={['botao', tom, c]} href={href} {...(externo ? { target: '_blank', rel: 'noopener' } : {})}><i aria-hidden="true"></i><span><slot /></span></a>

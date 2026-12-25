@@ -1,0 +1,9 @@
+---
+/** Borda em colherada: um arco que achata conforme a seção sobe. */
+interface Props { cor: string }
+const { cor } = Astro.props;
+---
+<div class="curva" data-curva style={`background:${cor}`} aria-hidden="true"></div>
+<style is:global>
+  .curva { position: absolute; left: -10%; right: -10%; bottom: calc(100% - 1px); height: clamp(90px, 17vw, 260px); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; pointer-events: none; z-index: 3; }
+</style>

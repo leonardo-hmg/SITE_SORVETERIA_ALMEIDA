@@ -1,0 +1,69 @@
+---
+import Img from '../components/Img.astro';
+import Derrete from '../components/Derrete.astro';
+import Forma from '../components/Forma.astro';
+type Parte = string | { id: string; larg: number; tom: string };
+const linhas: Parte[][] = [
+  ['Sorvete', 'é', 'pressa'],
+  ['e', 'é', { id: 'foto-chocolate', larg: 1.7, tom: 'var(--calda)' }, 'demora.'],
+  ['Espera,', 'derrete.'],
+  ['Corre,', { id: 'foto-baunilha', larg: 1.5, tom: 'var(--creme)' }, 'acaba.'],
+];
+---
+<section class="manifesto" id="manifesto" aria-labelledby="t-manifesto">
+  <Derrete cor="var(--mirtilo)" />
+  <div class="ma-frase">
+    <Forma nome="cereja" class="ma-cereja" />
+    <h2 id="t-manifesto">
+      <span class="sr">Sorvete é pressa e é demora. Espera, derrete. Corre, acaba.</span>
+      <span aria-hidden="true">
+        {linhas.map((l) => (
+          <span class="ma-linha">{l.map((p) => typeof p === 'string'
+            ? <span class="ma-palavra">{p}</span>
+            : <span class="ma-fenda" style={`--larg:${p.larg}em;background:${p.tom}`}><Img id={p.id} alt="" sizes="22vw" larguras={[320, 560]} /></span>)}
+          </span>
+        ))}
+      </span>
+    </h2>
+    <p class="guia ma-guia">O ponto certo fica no meio. Ninguém sabe medir, todo mundo sabe quando é.</p>
+  </div>
+  <div class="ma-mergulho">
+    <div class="ma-palco">
+      <div class="ma-janela"><Img id="foto-dupla" sizes="110vw" larguras={[700, 1100, 1672]} qualidade={72} /></div>
+      <p class="ma-grito" aria-hidden="true">Morda antes que escorra</p>
+      <span class="etiqueta">Imagem conceitual</span>
+      <div class="ma-bola" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .manifesto { background: var(--baunilha); }
+  .ma-frase { position: relative; padding: clamp(190px, 27vw, 400px) var(--margem) clamp(90px, 11vw, 170px); }
+  .ma-frase h2 { font-size: min(9vw, 10.6rem); line-height: 1.06; letter-spacing: -0.04em; color: var(--mirtilo); text-wrap: nowrap; }
+  .ma-linha { display: flex; align-items: center; gap: 0.2em; }
+  .ma-linha:nth-child(2) { padding-left: 0.9em; } .ma-linha:nth-child(4) { padding-left: 0.5em; }
+  .ma-palavra { display: inline-block; transform-origin: 50% 88%; will-change: transform; }
+  .ma-fenda { position: relative; flex: none; width: var(--larg); height: 0.78em; border-radius: 1em; overflow: hidden; }
+  .ma-fenda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ma-guia { margin: clamp(30px, 4vw, 60px) 0 0 auto; width: min(100%, 34ch); }
+  .ma-cereja { position: absolute; width: clamp(76px, 10vw, 150px); right: calc(var(--margem) + 2vw); top: clamp(120px, 15.5vw, 240px); color: var(--cereja); transform-origin: 50% 8%; }
+  .ma-palco { position: relative; overflow: clip; height: 100svh; background: var(--baunilha); }
+  .ma-janela { position: absolute; inset: 0; }
+  .ma-janela img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .ma-palco .etiqueta { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
+  .ma-grito { position: absolute; z-index: 1; left: 0; bottom: 3svh; margin: 0; max-width: none; padding: 0 var(--margem); font: 400 clamp(5rem, 19vw, 20rem)/1 var(--letreiro); letter-spacing: -0.045em; white-space: nowrap; color: var(--baunilha); will-change: transform; }
+  .ma-bola { display: none; position: absolute; z-index: 3; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax; border-radius: 50%; background: var(--creme); }
+  html:not(.anima) .ma-palco { height: 70svh; } html:not(.anima) .ma-grito { font-size: 6.2vw; }
+  /* os últimos 150svh ficam debaixo da montagem: a troca de cena acontece amarelo sobre amarelo */
+  .anima .ma-mergulho { height: 350svh; }
+  .anima .ma-palco { position: sticky; top: 0; }
+  .anima .ma-bola { display: block; transform: scale(0); }
+  @media (max-width: 47.99rem) {
+    .ma-frase h2 { font-size: 15vw; line-height: 1.08; }
+    .ma-linha { flex-wrap: wrap; gap: 0 0.18em; } .ma-linha:nth-child(n) { padding-left: 0; }
+    .ma-fenda { width: min(var(--larg), 1.55em); }
+    .ma-linha:nth-child(4) .ma-fenda { width: 1.4em; }
+    .ma-janela img { object-position: 58% 50%; }
+    .ma-grito { font-size: 31vw; bottom: 9svh; }
+  }
+</style>

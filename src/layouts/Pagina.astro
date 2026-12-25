@@ -1,0 +1,37 @@
+---
+import '../styles/base.css';
+import dela from '../assets/fontes/dela.woff2?url';
+import schibsted from '../assets/fontes/schibsted.woff2?url';
+const indexar = import.meta.env.PUBLIC_DEMO === 'false';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sorveteria Almeida: vire o A, virou sorvete</title>
+    <meta name="claude:search" content="Proposta de site V2 da Sorveteria Almeida, unidade Sagrada Família. Página ilustrada que se percorre rolando: abertura com o último A do nome virando casquinha, montagem de um sorvete em sete etapas, cardápio com espaços reservados, destaques, história e visita. Azul, creme, rosa e vermelho." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Proposta de site para a Sorveteria Almeida, unidade Sagrada Família, em Belo Horizonte." />
+    <meta name="theme-color" content="#2b4bd1" />
+    {!indexar && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Sorveteria Almeida: vire o A, virou sorvete" />
+    <meta property="og:description" content="Proposta de site para a Sorveteria Almeida, unidade Sagrada Família, em Belo Horizonte." />
+    <link rel="preload" href={dela} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={schibsted} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Antes da primeira pintura: as cenas só ligam com script e sem pedido de movimento reduzido.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anima');
+        // Se o script principal não chegar, volta para a versão parada.
+        setTimeout(function () { if (!document.documentElement.dataset.pronto) document.documentElement.classList.remove('anima'); }, 6000);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+  </body>
+</html>

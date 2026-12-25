@@ -1,0 +1,6 @@
+---
+/** Borda que derrete sobre a próxima seção. O contorno é desenhado em src/scripts/derrete.ts. */
+interface Props { cor: string; gotas?: string; }
+const { cor, gotas = '6:5:.5 17:7:.95 29:4:.35 41:6:.7 55:8:1 68:4:.45 79:6:.8 92:7:.55' } = Astro.props;
+---
+<svg class="derrete" data-derrete={gotas} style={`color:${cor}`} aria-hidden="true"><path fill="currentColor" d="" /></svg>

@@ -1,0 +1,45 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Barra from '../components/Barra.astro';
+import Abertura from '../secoes/Abertura.astro';
+import Manifesto from '../secoes/Manifesto.astro';
+import Montagem from '../secoes/Montagem.astro';
+import Cardapio from '../secoes/Cardapio.astro';
+import Destaques from '../secoes/Destaques.astro';
+import Historia from '../secoes/Historia.astro';
+import Visite from '../secoes/Visite.astro';
+import Rodape from '../secoes/Rodape.astro';
+---
+<Pagina>
+  <Barra />
+  <main id="conteudo">
+    <Abertura />
+    <Manifesto />
+    <Montagem />
+    <Cardapio />
+    <Destaques />
+    <Historia />
+    <Visite />
+  </main>
+  <Rodape />
+</Pagina>
+<script>
+  import { abertura } from '../scripts/abertura';
+  import { manifesto } from '../scripts/manifesto';
+  import { montagem } from '../scripts/montagem';
+  import { cardapio } from '../scripts/cardapio';
+  import { destaques } from '../scripts/destaques';
+  import { historia, visite, rodape } from '../scripts/fechamento';
+  import { derretes } from '../scripts/derrete';
+  import { titulos, ScrollTrigger } from '../scripts/movimento';
+
+  // A abertura liga na hora. O resto entra em tarefas curtas, para o toque responder enquanto a página se monta.
+  // A ordem segue a página, porque o ScrollTrigger mede de cima para baixo.
+  abertura();
+  for (const liga of [manifesto, montagem, cardapio, destaques, historia, visite, rodape, derretes, titulos]) {
+    await new Promise((segue) => setTimeout(segue));
+    liga();
+  }
+  await document.fonts.ready;
+  ScrollTrigger.refresh();
+</script>
