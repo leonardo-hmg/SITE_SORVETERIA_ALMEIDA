@@ -3,6 +3,7 @@ import '../styles/base.css';
 import dela from '../assets/fontes/dela.woff2?url';
 import schibsted from '../assets/fontes/schibsted.woff2?url';
 const indexar = import.meta.env.PUBLIC_DEMO === 'false';
+const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -20,7 +21,7 @@ const indexar = import.meta.env.PUBLIC_DEMO === 'false';
     <meta property="og:description" content="Proposta de site para a Sorveteria Almeida, unidade Sagrada Família, em Belo Horizonte." />
     <link rel="preload" href={dela} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={schibsted} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${raiz}icone.svg`} type="image/svg+xml" />
     <script is:inline>
       // Antes da primeira pintura: as cenas só ligam com script e sem pedido de movimento reduzido.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -5,6 +5,10 @@ Site da unidade Sagrada Família. Direção: playful editorial. Logo: proposta A
 ## Ver agora
 Rode `npm install` e `npm run pagina`: isso gera o `abrir-o-site.html`, que abre com dois cliques. O arquivo não fica no GitHub e não muda sozinho quando o código muda.
 
+## No ar
+https://leonardo-hmg.github.io/SITE_SORVETERIA_ALMEIDA/
+Cada envio para a `main` publica de novo, por `.github/workflows/publicar.yml`.
+
 ## Editar
 Precisa do Node 22.12 ou mais novo.
 
